@@ -1,4 +1,4 @@
-# Morning update screen
+# Morning Update Screen
 
 ## Weather Data Breakdown
 
