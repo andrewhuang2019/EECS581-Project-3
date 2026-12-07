@@ -1,0 +1,37 @@
+{
+  "kind": "calendar#event",
+  "etag": "\"3590946593844094\"",
+  "id": "75e2j7ubkvj6rb6qib3kk21dr0_20261208T130000Z",
+  "status": "confirmed",
+  "htmlLink": "https://www.google.com/calendar/event?eid=NzVlMmo3dWJrdmo2cmI2cWliM2trMjFkcjBfMjAyNjEyMDhUMTMwMDAwWiBhbmRyZXZhbjU4MUBt",
+  "created": "2026-11-23T22:34:55.000Z",
+  "updated": "2026-11-23T22:34:56.922Z",
+  "summary": "Test weekly event",
+  "creator": {
+    "email": "andrevan581@gmail.com",
+    "self": true
+  },
+  "organizer": {
+    "email": "andrevan581@gmail.com",
+    "self": true
+  },
+  "start": {
+    "dateTime": "2026-12-08T07:00:00-06:00",
+    "timeZone": "America/Chicago"
+  },
+  "end": {
+    "dateTime": "2026-12-08T08:00:00-06:00",
+    "timeZone": "America/Chicago"
+  },
+  "recurringEventId": "75e2j7ubkvj6rb6qib3kk21dr0",
+  "originalStartTime": {
+    "dateTime": "2026-12-08T07:00:00-06:00",
+    "timeZone": "America/Chicago"
+  },
+  "iCalUID": "75e2j7ubkvj6rb6qib3kk21dr0@google.com",
+  "sequence": 0,
+  "reminders": {
+    "useDefault": true
+  },
+  "eventType": "default"
+}

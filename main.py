@@ -2,6 +2,7 @@ from weather import get_today_forecast
 from google_api import GoogleAPI
 from network import Network
 import ipaddress 
+import json
 
 def main():
     try:
@@ -10,11 +11,19 @@ def main():
     except RuntimeError as error:
         print(f"Weather unavailable: {error}")
 
+    api = GoogleAPI()
+    counter = True
+    for event in api.get_events():
+        if counter: 
+            with open("example.json", "w") as f:
+                json.dump(event, f, indent=2, ensure_ascii=False)
+            counter = False
+
     while True:
         raw_ip = input("Please input an IP address: ").strip()
         try:
             ip_obj = ipaddress.ip_address(raw_ip)
-            print(f"Valid IPv{ip.version} address: {ip}")
+            print(f"Valid IPv{ip_obj.version} address: {ip_obj}")
 
             valid_ip = str(ip_obj)
             break;
@@ -35,7 +44,7 @@ def main():
                 api = GoogleAPI()
                 network = Network(valid_ip, port) # placeholder port/IP for now 
                 network.set_google_api_obj(api)
-                network.send_events_for_day()
+                network.send_google_api_events_for_day()
                 break;
         except Exception as e:
             print(f"Error {e} occurred, restart the program")

@@ -14,24 +14,19 @@ class Network:
     def send_event(self, event):
 
         summary = event.get("summary")
-        description = event.get("description")
-        start       = event["start"].get("dateTime", e["start"].get("date"))
-        end         = event["end"].get("dateTime", e["end"].get("date"))
-        timezone    = event["start"].get("timeZone")
-        recurrence  = event.get("recurrence")
+        start       = event["start"].get("dateTime", event["start"].get("date"))
+        end         = event["end"].get("dateTime", event["end"].get("date"))
         
         cmd = {"summary": summary, 
-               "description": description, 
                "start": start,
-               "end": end,
-               "timezeone": timezone,
-               "recurrence": recurrence}
+               "end": end}
+
         self.sock.sendto(json.dumps(cmd).encode(), self.addr)
 
-    def send_all_events(self):
+    def send_all_google_api_events(self):
         for event in self.google_api.get_events():
             self.send_event(event)
 
-    def send_events_for_day(self):
+    def send_google_api_events_for_day(self):
         for event in self.google_api.get_events_for_day():
             self.send_event(event)
