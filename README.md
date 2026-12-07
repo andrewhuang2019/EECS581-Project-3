@@ -7,7 +7,6 @@ calendar events, and class schedule information on an LCD. A Python application
 retrieves and prepares the information on a host computer; embedded C++ graphics
 code drives the display.
 
-
 ## Architecture
 
 | Component | Responsibility and current state |
@@ -169,3 +168,37 @@ without starting the calendar integration. Run tests with
 
 Data and API documentation: [Open-Meteo](https://open-meteo.com/en/docs).
 Include [Open-Meteo](https://open-meteo.com/) attribution in the final display.
+
+
+## Person Hours: Estimate vs. Actual
+How it is measured: estimate how long a task would take in person hours based on estimated workload and then whoever had said task would record how many actual hours the task took.
+
+### John Rader: 
+- Estimation: 15 hours 
+- Actual: 13 hours
+
+### Peter Barybin: 
+- Estimation: 15 hours 
+- Actual: 10 hours
+
+### Cooper Wright:
+- Estimation: 7 hours
+- Actual: 6 hours
+
+### Andrew Huang:
+- Estimation: 7 hours
+- Actual: 7.5 hours
+
+### Emily Farley:
+- Estimation: 12 hours
+- Actual: 8.5 hours
+
+### Evan Noeth:
+- Estimation: 7 hours
+- Actual: 6 hours
+
+### Sina Asheghalishahi:
+- Estimation: 7 hours
+- Actual: 6 hours
+
+
