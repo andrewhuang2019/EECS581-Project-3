@@ -7,9 +7,10 @@ import json
 def main():
     try:
         forecast = get_today_forecast()
-        print(forecast)  # replace with LCD output later
+        # print(forecast)  # replace with LCD output later
     except RuntimeError as error:
         print(f"Weather unavailable: {error}")
+        forecast = None
 
     api = GoogleAPI()
     counter = True
@@ -32,20 +33,20 @@ def main():
 
     while True:
         try:
-            port = input("Please input a port number: ")
+            port = int(input("Please input a port number: "))
             break;
         except ValueError: 
             print("Invalid input. Please enter a whole number.")
 
     while True:
         try:
-            run = input("Do you want to send the data? [Y/N]: ")
-            if (run == "Y"):
-                api = GoogleAPI()
-                network = Network(valid_ip, port) # placeholder port/IP for now 
-                network.set_google_api_obj(api)
-                network.send_google_api_events_for_day()
-                break;
+            api = GoogleAPI()
+            network = Network(valid_ip, port) # placeholder port/IP for now 
+            network.set_google_api_obj(api)
+            network.send_google_api_events_for_day()
+            if forecast: network.sock.sendto(json.dumps(forecast).encode(), network.addr)
+            network.sock.sendto(open("schedule.json", "rb").read(), network.addr)
+            break;
         except Exception as e:
             print(f"Error {e} occurred, restart the program")
         
@@ -73,4 +74,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

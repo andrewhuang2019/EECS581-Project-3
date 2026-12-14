@@ -1,5 +1,6 @@
 # import asyncio
 import json
+import time
 import socket 
 from google_api import GoogleAPI
 
@@ -22,11 +23,13 @@ class Network:
                "end": end}
 
         self.sock.sendto(json.dumps(cmd).encode(), self.addr)
+        time.sleep(0.05)
 
     def send_all_google_api_events(self):
         for event in self.google_api.get_events():
             self.send_event(event)
 
     def send_google_api_events_for_day(self):
+        self.sock.sendto(b"%d" % time.time(), self.addr)
         for event in self.google_api.get_events_for_day():
             self.send_event(event)
